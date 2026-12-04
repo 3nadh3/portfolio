@@ -32,11 +32,11 @@ npm run build
 npm run preview
 ```
 
-`npm run build` checks TypeScript and builds the static site into `portfolio/`. The built output is committed for compatibility with the existing static hosting setup. After changing source files, rebuild and commit the updated `portfolio/` output.
+`npm run build` checks TypeScript and builds the static site into `portfolio/`. The generated build is ignored by Git; commit source changes and assets in `public/` instead. Netlify generates the production output during deployment.
 
 Netlify build settings are committed in `netlify.toml`: base **repository root (`.`)**, build command **`npm run build`**, and publish directory **`portfolio`**. The `portfolio/` folder contains built assets; it is not the npm project directory.
 
-For existing static hosting, publish **`portfolio/`**. For a host that builds from source, run **`npm run build`** and publish **`portfolio/`**. The root `index.html` is the Vite development entry, not the built page.
+For other static hosts, run **`npm run build`** before publishing **`portfolio/`**. The root `index.html` is the Vite development entry, not the built page. To update the resume, replace `public/resume/Trinadh_Musunuri_Resume.pdf` and push the source change; Vite copies it into the production build automatically.
 
 ## Content and assets
 

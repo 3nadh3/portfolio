@@ -4,3 +4,6 @@ node_modules/
 !.env.example
 .DS_Store
 /Backend/node_modules
+
+# Generated Vite production build
+/portfolio/
